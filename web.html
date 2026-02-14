@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Amazon Clone</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #eaeded;
+        }
+/* Navbar */
+.navbar {
+    background-color: #131921;
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+/* Logo */
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #ff9900;
+    margin-right: 20px;
+}
+
+/* Make Search Bar Take Full Space */
+.search-bar {
+    flex: 1;                 /* Takes all available space */
+    display: flex;
+    margin-right: 20px;
+}
+
+/* Big Input */
+.search-bar input {
+    flex: 1;
+    padding: 16px 20px;
+    font-size: 18px;
+    border: none;
+    outline: none;
+    border-radius: 8px 0 0 8px;
+}
+
+/* Big Button */
+.search-bar button {
+    padding: 16px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    background-color: #ff9900;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 0 8px 8px 0;
+    transition: 0.3s;
+}
+
+.search-bar button:hover {
+    background-color: #e68a00;
+}
+
+/* Nav Buttons */
+.nav-links {
+    display: flex;
+    gap: 15px;
+}
+
+.nav-links a button {
+    padding: 14px 22px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    border: none;
+    background-color: #232f3e;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-links a button:hover {
+    background-color: #ff9900;
+    color: black;
+}
+
+        .hero {
+    background: linear-gradient(to right, rgba(0,0,0,0.75), rgba(0,0,0,0.4)),
+    url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+    height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+}
+.hero-content {
+    backdrop-filter: blur(5px);
+}
+
+.hero-content {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 30px;
+    border-radius: 8px;
+}
+
+.hero-content h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.hero-content p {
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.shop-btn {
+    padding: 10px 20px;
+    background-color: #ff9900;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+.shop-btn:hover {
+    background-color: #e68a00;
+}
+
+
+        /* Products */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .product-card {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: scale(1.03);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+        }
+
+        .product-card h3 {
+            font-size: 16px;
+            margin: 10px 0;
+        }
+
+        .price {
+            color: #b12704;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .product-card button {
+            background-color: #ffd814;
+            border: 1px solid #fcd200;
+            padding: 8px 12px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .product-card button:hover {
+            background-color: #f7ca00;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #131921;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .search-bar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="logo">MyShop</div>
+
+        <div class="search-bar">
+            <input type="text" placeholder="Search products...">
+            <button height="10000">Search</button>
+        </div>
+<div class="nav-links">
+    <a href="sign in.html"><button>Sign In</button></a>
+    <a href="order.html"><button>Order Now</button></a>
+    <a href="add to cart.html"><button>Cart (<span id="cart-count">0</span>)</button></a>
+
+     </div>
+       
+    </div>
+
+   <!-- Hero Section -->
+<div class="hero">
+    <div class="hero-content">
+        <h1>Welcome to MyShop</h1>
+        <p>Discover amazing deals on electronics, fashion, and more.</p>
+        <button class="shop-btn">Shop Now</button>
+    </div>
+</div>
+
+
+    <!-- Products -->
+    <div class="products">
+
+        <div class="product-card">
+            <a href="laptop.html" style="display: block;">
+                <img src="https://th.bing.com/th/id/OPAC.5wjth5xbkclKAw474C474?w=220&h=220&c=17&o=5&pid=21.1" alt="Laptop">
+            </a>
+            <h3>Laptop</h3>
+            <div class="price">$899</div>
+            <button>Add to Cart</button>
+        </div>
+        
+
+        <div class="product-card">
+            <a href="smartring.html" style="display: block;">
+                <img src="https://m.media-amazon.com/images/I/51iMzWsqrBL._AC_UL320_.jpg" alt="SmartRing">
+            </a>
+            <h3>SmartRing</h3>
+            <div class="price">$59</div>
+            <button>Add to Cart</button>
+        </div>
+        
+
+        <div class="product-card">
+            <a href="smartwatch.html" style="display: block;">
+                <img src="https://th.bing.com/th/id/OPAC.0lMAxtBXS4K58Q474C474?w=220&h=220&c=17&o=5&pid=21.1" alt="Product">
+            </a>
+            <h3>Smart Watches</h3>
+            <div class="price">$120</div>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <a href="shoes.html" style="display: block;">
+                <img src="https://m.media-amazon.com/images/I/714Rdoz4OJL._AC_UY218_.jpg" alt="Product">
+            </a>
+            <h3>Desktop PC</h3>
+            <div class="price">$1299</div>
+            <button>Add to Cart</button>
+        </div>
+
+
+    </div>
+     <div class="products">
+
+        <div class="product-card">
+            <a href="moneter.html" style="display: block;">
+            <img src="https://th.bing.com/th/id/OPAC.7bjvOayLrrqSoQ474C474?w=220&h=210&c=17&o=5&pid=21.1" alt="Product">
+            </a>
+            <h3>Shoes</h3>
+            <div class="price">$699</div>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <a href="watches.html" style="display: block;">
+            <img src="https://th.bing.com/th?id=OPAC.8DT%2fNaLEeaTBhA474C474&w=220&h=210&c=17&o=5&pid=21.1" alt="Product">
+            </a>
+            <h3>Watches</h3>
+            <div class="price">$300</div>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://th.bing.com/th/id/OPAC.Sds6S2FCg1Yy4A474C474?w=220&h=220&c=17&o=5&pid=21.1" alt="Product">
+            <h3>Hats</h3>
+            <div class="price">$90</div>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://th.bing.com/th/id/OPAC.oyqlR9Tpgs9Ljw474C474?w=220&h=220&c=17&o=5&pid=21.1" alt="Product">
+            <h3> Sun Glasses</h3>
+            <div class="price">$129</div>
+            <button>Add to Cart</button>
+        </div>
+
+     </div>
+
+     </div>
+     <div class="products">
+
+        <div class="product-card">
+            <img src="https://th.bing.com/th/id/OPAC.8B7LIp1vaMsGfg474C474?w=220&h=210&c=17&o=5&pid=21.1" alt="Product">
+            <h3>Headphone</h3>
+            <div class="price">$699</div>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://th.bing.com/th/id/OPAC.mpNIbrXyPI7RZw474C474?w=220&h=220&c=17&o=5&pid=21.1" alt="Product">
+            <h3>Apple Watch</h3>
+            <div class="price">$59</div>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://th.bing.com/th/id/OPAC.phdRdJTjY3iCmQ474C474?w=220&h=210&c=17&o=5&pid=21.1" alt="Product">
+            <h3>Android Phones</h3>
+            <div class="price">$120</div>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://th.bing.com/th/id/OPAC.pxI9K3aHgdxXRg474C474?w=220&h=220&c=17&o=5&pid=21.1" alt="Product">
+            <h3> Samsung Watch</h3>
+            <div class="price">$1299</div>
+            <button>Add to Cart</button>
+        </div>
+
+     </div>
+
+     <div class="products">
+
+        <div class="product-card">
+            <img src="https://th.bing.com/th/id/OPAC.NSwviHIaXJhAwA474C474?w=220&h=220&c=17&o=5&pid=21.1" alt="Product">
+            <h3>Keybord</h3>
+            <div class="price">$699</div>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://th.bing.com/th/id/OPAC.RuTC4mP5YpolWg474C474?w=220&h=210&c=17&o=5&pid=21.1" alt="Product">
+            <h3>Mouse</h3>
+            <div class="price">$59</div>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://th.bing.com/th/id/OPAC.phFB8BRm4gKcTA474C474?w=220&h=220&c=17&o=5&pid=21.1" alt="Product">
+            <h3>Headphone</h3>
+            <div class="price">$120</div>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSW-_wc-q4tC1I-rWG-7gROhJzXFKg7ZtYASKgFQ0ELrABd60m7l3KaV7RhQFVdqbOJ82lEnlkwZLx2d35aQr8PSYE2g-Tndn8oVQJ30oZmNzBgdS9giKnfcw" alt="Product">
+            <h3>Playstation 5 Disk Edition Console</h3>
+            <div class="price">$1299</div>
+            <button>Add to Cart</button>
+        </div>
+
+     </div>
+
+     <div class="products">
+
+        <div class="product-card">
+            <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSLk-bweUG1YbdQ7v_5_aDEb8l_gFrUXTwbgeICWnq2SFQH3aZd-yZ3VsMnoCQrTixUF6zLsMhz0AHol-slvkJtkA1xnTNS4Ki6MQ3XjOxVINg_XHZykhF_Lw" alt="Product">
+            <h3>DJI Osmo Pocket </h3>
+            <div class="price">$699</div>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTuKVeU01GG5gXtYINdyR9p7Ijj-x43YeZ5qxTC-o_doIPaiCj24x0ccs_ZDuI9OIjEO-HL7-lE6yj4nDxsLDYQ9RK8qODKaNg2EKqBwGZyGIqPjudhVMW6Mg" alt="Product">
+            <h3>DJI Osmo Mobile Gimbal</h3>
+            <div class="price">$59</div>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRJOWW7uDwP6pQwgQ9zQJlpqP3Z6GPe8O8Cd-1XbiBPioi5LOurOAsPzDusfgf2bJoRmmA3FOwAj461YKXwNBwW0Dax9c6jfNdOfjEjJulsx4Eye58HW1B_Qg" alt="Product">
+            <h3>DJI RS 4 Mini</h3>
+            <div class="price">$120</div>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcR989KoHwXq4jNZObEKViiN8ow_3mZbPMfzS_cb26CjgQo9zTuADAo4GAd8jub4dF8pUD0KkBTh2Pug4H7m9pJZaVfFCam4bJdOjeI_9bg" alt="Product">
+            <h3>DJI RS 3 Pro Gimbal Stabilizer</h3>
+            <div class="price">$1299</div>
+            <button>Add to Cart</button>
+        </div>
+
+     </div>
+
+     <div class="products">
+
+        <div class="product-card">
+            <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSHNFJxk0JHMCfIxEcSLIoXxu4JPuByGblVBt9HocVpjKl7rxPkJRAuir1GWT81QALKxM_Rk8DhJqmx9WLGGXIooaUL7V-Q8lQ82mB-i8mvEh369wCuwSO3q_o" alt="Product">
+            <h3>DJI Mini 4 Pro Drone Fly More Combo </h3>
+            <div class="price">$699</div>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSduQ_EIHuFQ_qGxvYZPbupTGMzOOIS9hv6pgqbU0PdAaFJcpBLfPI2MJ2qpOpKBCz9rhllaz1MVn9YQ5F_VOfHIS0a_yF8awMW0PCZQWguoZw5MYjrTmq9lg" alt="Product">
+            <h3>Dji Neo Fly More Combo</h3>
+            <div class="price">$59</div>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTIlcyjocRCZAWDyYdLJ71_0xjYPocUwXIbmnNbGZQhLCN3vMXGhgt-Dx5Kft2hk9OkKQKuE2CTPfsoQeetn38EIuQcX_YcB0KdyB9oAvuk_z77i13wBznf" alt="Product">
+            <h3>DJI Inspire 3</h3>
+            <div class="price">$120</div>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSxfQYAeqkKn9GVVIRMM-nUpRqS9q2dFXavf4HIYCXuFd-4vTpiE8P8aIYLShQ8sROutAv8kjaq5ssi7WmjIMdGtKIi_Pwd5tgmwjnTU3z3ZfCByeI8--GLZg" alt="Product">
+            <h3>DJI Neo 2 Fly More Combo | Mini 4K Drone Kit</h3>
+            <div class="price">$1299</div>
+            <button>Add to Cart</button>
+        </div>
+
+     </div>
+
+     <div class="products">
+
+        <div class="product-card">
+            <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRuAnSOqHIQuKH31L57-HWpAWd2m92NHBS8rYVVDXPrQYGnZlmxGam7W88_8Gby4oCXWhS5jXnSPbNCsqMmXupB6lMvD52sWlBg7Ki5vgjjKtTXt9DkaaEXlA" alt="Product">
+            <h3>Dyson Supersonic Hair Dryer </h3>
+            <div class="price">$699</div>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTgaP9-Phbsv3bg-1n3GumD-eWpShiKV2NQPtKIfB_nW010-j4lpRO9135f9mcuTjYfQ9mg79C9ZcYFVVIc1p62cJ5_9r_u1Z7Y9vzwUcQjrEiVX77RXRQSBA" alt="Product">
+            <h3>Skynup Doodle 1200w Hair Dryer</h3>
+            <div class="price">$59</div>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTempeAXz08FP026yzDWGE6RIIlZ62LLH1o4rsFCbCO0wobrSWLzEdSKKkRftSf8dr6ZLKpZdzUmPijPwCOdhbPhgdKBJvXN89kd86F4j-7OUEhmjAemQ_W7A" alt="Product">
+            <h3>Bronson Professional Curly Blow Hair Dryer Brush</h3>
+            <div class="price">$120</div>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSm2Am24ufUlRTBuNZPJnm4krTjN8Dv0jl5ZP3nk-jEetC3r6jzgCKoJ5YjrqNVTQNZNFlJ9hKW6is0m_P5nk4qhsqShw2Esx_U6Z39FNWqV_rfVQKVVaVo8g" alt="Product">
+            <h3>Tash Hair AirStyler 6-in-1</h3>
+            <div class="price">$1299</div>
+            <button>Add to Cart</button>
+        </div>
+
+     </div>
+
+    <!-- Footer -->
+    <footer>
+        
+    </footer>
+<script>
+
+    // Search functionality
+const searchInput = document.querySelector(".search-bar input");
+const searchButton = document.querySelector(".search-bar button");
+
+function searchProducts() {
+    const searchValue = searchInput.value.toLowerCase();
+    const products = document.querySelectorAll(".product-card");
+
+    products.forEach(product => {
+        const productName = product.querySelector("h3").innerText.toLowerCase();
+
+        if (productName.includes(searchValue)) {
+            product.style.display = "block";
+        } else {
+            product.style.display = "none";
+        }
+    });
+}
+
+// Search when button is clicked
+searchButton.addEventListener("click", searchProducts);
+
+// Search when Enter key is pressed
+searchInput.addEventListener("keyup", function(event) {
+    if (event.key === "Enter") {
+        searchProducts();
+    }
+});
+
+// Load cart from localStorage
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+const cartCountSpan = document.getElementById("cart-count");
+
+// Function to update cart count
+function updateCartCount() {
+    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+    cartCountSpan.textContent = count;
+}
+
+// Scroll to Cart
+function scrollToCart() {
+    const cartSection = document.querySelector(".nav-links a[href='add to cart.html']");
+    if(cartSection) {
+        cartSection.scrollIntoView({ behavior: "smooth" });
+    }
+}
+
+// Add to Cart functionality
+document.querySelectorAll(".product-card button").forEach((button, index) => {
+    button.addEventListener("click", () => {
+        const productCard = button.parentElement;
+        const name = productCard.querySelector("h3").innerText;
+        const priceText = productCard.querySelector(".price").innerText;
+        const price = parseFloat(priceText.replace("$", ""));
+
+        // Check if item already in cart
+        const existing = cart.find(item => item.name === name);
+        if (existing) {
+            existing.quantity++;
+        } else {
+            cart.push({ id: index + 1, name, price, quantity: 1 });
+        }
+
+        // Save to localStorage
+        localStorage.setItem("cart", JSON.stringify(cart));
+        updateCartCount();
+
+        // Alert and scroll to cart
+        alert(`${name} added to cart!`);
+        scrollToCart();
+    });
+});
+
+// Initialize cart count on page load
+updateCartCount();
+
+</script>
+
+
+
+
+</body>
+</html>

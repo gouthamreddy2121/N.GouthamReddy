@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shopping Cart - Fashion Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+header{
+    background:#000;
+    color:rgb(255, 0, 0);
+    padding:20px;
+    text-align:center;
+}
+
+nav{
+    background:#333;
+    padding:10px;
+    text-align:center;
+}
+
+nav a{
+    color:#fff;
+    text-decoration:none;
+    margin:15px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#ff9800;
+}
+
+.cart-container{
+    width:90%;
+    max-width:1100px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.cart-container h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th, table td{
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+table th{
+    background:#000;
+    color:white;
+}
+
+table img{
+    width:70px;
+    height:70px;
+    object-fit:cover;
+    border-radius:5px;
+}
+
+.quantity input{
+    width:60px;
+    padding:5px;
+    text-align:center;
+}
+
+.remove-btn{
+    background:red;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.remove-btn:hover{
+    background:darkred;
+}
+
+.total-section{
+    text-align:right;
+    margin-top:20px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.checkout-btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 25px;
+    background:#000;
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+}
+
+.checkout-btn:hover{
+    background:#ff9800;
+}
+
+footer{
+    background:#000;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+
+@media(max-width:768px){
+    table th, table td{
+        font-size:14px;
+        padding:10px;
+    }
+
+    .checkout-btn{
+        width:100%;
+        text-align:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Fashion Hub</h1>
+    <p>Your Shopping Cart</p>
+</header>
+
+<nav>
+    <a href="web.html">Home</a>
+    <a href="sign in.html">Sign In</a>
+    <a href="order.html">Checkout</a>
+</nav>
+
+<div class="cart-container">
+    <h2>🛒 My Cart</h2>
+
+    <table>
+        <thead>
+            <tr>
+                
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Remove</th>
+            </tr>
+        </thead>
+        <tbody id="cart-items">
+            <tr>
+                
+                <td>Product 1</td>
+                <td>$20.00</td>
+                <td class="quantity">
+                    <input type="number" value="1" min="1">
+                </td>
+                <td class="total">$20.00</td>
+                <td>
+                    <button class="remove-btn">X</button>
+                </td>
+            </tr>
+            <tr>
+                
+                <td>Product 2</td>
+                <td>$35.00</td>
+                <td class="quantity">
+                    <input type="number" value="2" min="1">
+                </td>
+                <td class="total">$70.00</td>
+                <td>
+                    <button class="remove-btn">X</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="total-section">
+        Grand Total: $<span id="grand-total">90.00</span>
+        <br>
+        <a href="order.html" class="checkout-btn">Proceed to Checkout</a>
+    </div>
+</div>
+
+<footer>
+<p>Fashion Hub | © 2026</p>
+</footer>
+
+<script>
+const cartItems = document.getElementById('cart-items');
+const totalDisplay = document.getElementById('grand-total');
+
+// Load cart from localStorage
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// Display cart items
+function displayCart() {
+    cartItems.innerHTML = "";
+
+    if (cart.length === 0) {
+        cartItems.innerHTML = `
+            <tr>
+                <td colspan="6">Your cart is empty</td>
+            </tr>
+        `;
+        totalDisplay.textContent = "0.00";
+        return;
+    }
+
+    cart.forEach((item, index) => {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${item.name}</td>
+            <td>$${item.price}</td>
+            <td class="quantity">
+                <input type="number" min="1" value="${item.quantity}" data-index="${index}">
+            </td>
+            <td class="total">$${(item.price * item.quantity).toFixed(2)}</td>
+            <td>
+                <button class="remove-btn" data-index="${index}">X</button>
+            </td>
+        `;
+
+        cartItems.appendChild(row);
+    });
+
+    updateTotal();
+}
+
+// Update total price
+function updateTotal() {
+    let total = 0;
+
+    cart.forEach(item => {
+        total += item.price * item.quantity;
+    });
+
+    totalDisplay.textContent = total.toFixed(2);
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+// Quantity change
+cartItems.addEventListener("input", function(e) {
+    if (e.target.tagName === "INPUT") {
+        const index = e.target.dataset.index;
+        cart[index].quantity = parseInt(e.target.value);
+        displayCart();
+    }
+});
+
+// Remove item
+cartItems.addEventListener("click", function(e) {
+    if (e.target.classList.contains("remove-btn")) {
+        const index = e.target.dataset.index;
+        cart.splice(index, 1);
+        displayCart();
+    }
+});
+
+// Initialize cart
+displayCart();
+</script>
+
+
+</body>
+</html>

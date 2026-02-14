@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Laptops - MyShop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #eaeded;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #131921;
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #ff9900;
+    margin-right: 20px;
+}
+
+.search-bar {
+    flex: 1;
+    display: flex;
+    margin-right: 20px;
+}
+
+.search-bar input {
+    flex: 1;
+    padding: 16px 20px;
+    font-size: 18px;
+    border: none;
+    outline: none;
+    border-radius: 8px 0 0 8px;
+}
+
+.search-bar button {
+    padding: 16px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    background-color: #ff9900;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 0 8px 8px 0;
+}
+
+.nav-links {
+    display: flex;
+    gap: 15px;
+}
+
+.nav-links a button {
+    padding: 14px 22px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    border: none;
+    background-color: #232f3e;
+    color: white;
+    cursor: pointer;
+}
+
+.nav-links a button:hover {
+    background-color: #ff9900;
+    color: black;
+}
+
+/* Products Grid */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.product-card {
+    background: white;
+    padding: 15px;
+    border-radius: 5px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: scale(1.03);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+}
+
+.product-card h3 {
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+.price {
+    color: #b12704;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.product-card button {
+    background-color: #ffd814;
+    border: 1px solid #fcd200;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.product-card button:hover {
+    background-color: #f7ca00;
+}
+
+/* Footer */
+footer {
+    background-color: #131921;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div class="logo">MyShop</div>
+
+    <div class="search-bar">
+        <input type="text" placeholder="Search laptops...">
+        <button>Search</button>
+    </div>
+
+    <div class="nav-links">
+        <a href="sign in.html"><button>Sign In</button></a>
+        <a href="order.html"><button>Order Now</button></a>
+        <a href="add to cart.html">
+            <button>Cart (<span id="cart-count">0</span>)</button>
+        </a>
+    </div>
+</div>
+
+<!-- Page Title -->
+<h2 style="text-align:center; margin-top:20px; margin-bottom:10px; color:#131921;">All SmartRing</h2>
+
+<div class="products">
+
+    <!-- Laptop 1 -->
+    <div class="product-card">
+        <a href="order.html" style="display: block;">
+            <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQcM2my781JoOE_266ZIyzZsYJ7JkEDmUaW7gAPNhlqFObOqKW5C8cUZ-JiFGPnv8G1Nh8T6FD-R4frdXDysYc_lXynFJDYILdSTn0aS7pFI2R4OiFPGIXDkw" alt="Laptop 1">
+        </a>
+        <h3>Samsung Galaxy Gold Ring</h3>
+        <div class="price">$899</div>
+        <button onclick="addToCart('Laptop Pro X',899)">Add to Cart</button>
+    </div>
+
+    <!-- Laptop 2 -->
+    <div class="product-card">
+        <a href="order.html" style="display: block;">
+            <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQTokye4hYKS5ytHnEc6woLzAW91I1W3wLpksdJxhFg23obyKSVwsfsmcnfnorsRKdfFOTyMgGH-pFkk6NZCaJ4C9bZp2cr5cxo-oy6PWt2rHFkbdLYSDnENA" alt="Laptop 2">
+        </a>
+        <h3>Samsung Galaxy Sliver Ring</h3>
+        <div class="price">$1099</div>
+        <button onclick="addToCart('UltraBook Z',1099)">Add to Cart</button>
+    </div>
+
+    <!-- Laptop 3 -->
+    <div class="product-card">
+        <a href="order.html" style="display: block;">
+            <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSP3Z9xaSEbnLOOjn4P4gs7K09aA7mTZmt6atiRZV5nWBLAX5H-lK1AR19DE_ad7-mTmjNpOt_04MdAgVVi_reqAK5OqPHsdZxMfAp616Qa5ba8ax5kbguz" alt="Laptop 3">
+        </a>
+        <h3>Samsung Galaxy Black Ring</h3>
+        <div class="price">$1299</div>
+        <button onclick="addToCart('Gaming Laptop G7',1299)">Add to Cart</button>
+    </div>
+
+    <!-- Laptop 4 -->
+    <div class="product-card">
+        <a href="order.html" style="display: block;">
+            <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQUcpZo2wTxnaZJQTUYedynRLW6ryC6Ay5kAGHongL3U0oHJFJv2RrSxUKmEhx4gvJ8HC8OTkZCKQCN1oKfn2vSY55_hiCJ" alt="Laptop 4">
+        </a>
+        <h3>Samsung Galaxy Rosegold Ring</h3>
+        <div class="price">$1499</div>
+        <button onclick="addToCart('Workstation Elite',1499)">Add to Cart</button>
+    </div>
+
+</div>
+
+<div class="products">
+
+    <!-- Laptop 1 -->
+    <div class="product-card">
+        <a href="order.html" style="display: block;">
+            <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQjIUa7U2-Tx2OjSX3sDKS6sMZ38YkuU---dNj6qeGBZA-l-eBZigF0tn1Ou3fueGrfF2RJDMeXsqulJw018h_qoTeMT6b7" alt="Laptop 1">
+        </a>
+        <h3>Boat Active Smart Ring</h3>
+        <div class="price">$899</div>
+        <button onclick="addToCart('Laptop Pro X',899)">Add to Cart</button>
+    </div>
+
+    <!-- Laptop 2 -->
+    <div class="product-card">
+        <a href="order.html" style="display: block;">
+            <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRx4_SJfRVqlQzSIHG9rw4-vhuAGqddJoanDu0M6WMCBBgjE9BQGiph1uoyG7o6MQLVvoHWVQjtNKxghQe3QXFVC7n6hAciwHaLjhae3fjpFv9D74gWmAjJ" alt="Laptop 2">
+        </a>
+        <h3>Boat Smart Black Ring Active</h3>
+        <div class="price">$1099</div>
+        <button onclick="addToCart('UltraBook Z',1099)">Add to Cart</button>
+    </div>
+
+    <!-- Laptop 3 -->
+    <div class="product-card">
+        <a href="order.html" style="display: block;">
+            <img src="https://m.media-amazon.com/images/I/51HRnaE2b8L.jpg" alt="Laptop 3">
+        </a>
+        <h3>Smart Ring, Motion Sensing Game 24</h3>
+        <div class="price">$1299</div>
+        <button onclick="addToCart('Gaming Laptop G7',1299)">Add to Cart</button>
+    </div>
+
+    <!-- Laptop 4 -->
+    <div class="product-card">
+        <a href="order.html" style="display: block;">
+            <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcT4qL_fB3BSQL3ujZQ79F5qJ60SAwbGGnfn9vFBMKB0bTKrDXMeH2gBk6a9lVq9zxbiYNtut71ixGTxM7qMdxyvf_3tvgrC3-xZ73W3tSIRQxp6zug8LklREQ" alt="Laptop 4">
+        </a>
+        <h3>Pobovi Smart Ring Gen-1 No subscription fee required</h3>
+        <div class="price">$1499</div>
+        <button onclick="addToCart('Workstation Elite',1499)">Add to Cart</button>
+    </div>
+
+</div>
+
+<div class="products">
+
+    <!-- Laptop 1 -->
+    <div class="product-card">
+        <a href="order.html" style="display: block;">
+            <img src="https://m.media-amazon.com/images/I/41GbZo-38dL.jpg" alt="Laptop 1">
+        </a>
+        <h3>Aura Smart Ring</h3>
+        <div class="price">$899</div>
+        <button onclick="addToCart('Laptop Pro X',899)">Add to Cart</button>
+    </div>
+
+    <!-- Laptop 2 -->
+    <div class="product-card">
+        <a href="order.html" style="display: block;">
+            <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRZQwzvbt54Ae0RQUK97x0-Q8_HnufE8RLEfLgfRLaa679e-flpAO7TUIQecXWm9kxsX9gwDbP93g39z4GVGWcA_OcQ7CrMr2oIGBXNdZWcjoBZfd6qHaVrJpWK" alt="Laptop 2">
+        </a>
+        <h3>Vertu AI Smart Ring</h3>
+        <div class="price">$1099</div>
+        <button onclick="addToCart('UltraBook Z',1099)">Add to Cart</button>
+    </div>
+
+    <!-- Laptop 3 -->
+    <div class="product-card">
+        <a href="order.html" style="display: block;">
+            <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRF3Pq9HGNK-lddNLvcmMEjNsKq3IoQdbapo_Oh1xa6SNkyjre34ybQgu3dlG-Bcfmy_BCRE6qqIMkDCJFluGRRak6ix9bHCecymbqyHAA0EorzNHcQA5od" alt="Laptop 3">
+        </a>
+        <h3>Zyo Stainless Steel </h3>
+        <div class="price">$1299</div>
+        <button onclick="addToCart('Gaming Laptop G7',1299)">Add to Cart</button>
+    </div>
+
+    <!-- Laptop 4 -->
+    <div class="product-card">
+        <a href="order.html" style="display: block;">
+            <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRPbiN83fadae6oJCyR-JJUZJh_lgfFlfw8JxcROWXcOT-toMWlhJt1UCG-bdmzCyPc2lfKonEleJ2YZBJ5A9lWZQOMBx15owpY7McEL0mkQklIRkryRtJ8qgs" alt="Laptop 4">
+        </a>
+        <h3>Vertu AI Smart Ring </h3>
+        <div class="price">$1499</div>
+        <button onclick="addToCart('Workstation Elite',1499)">Add to Cart</button>
+    </div>
+
+</div>
+
+
+
+
+
+<footer>© 2026 MyShop - All Rights Reserved</footer>
+
+<script>
+// Cart logic
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+const cartCountSpan = document.getElementById("cart-count");
+
+function updateCartCount() {
+    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+    cartCountSpan.textContent = count;
+}
+
+function addToCart(name, price) {
+    const existing = cart.find(item => item.name === name);
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({ id: Date.now(), name, price, quantity: 1 });
+    }
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+    alert(name + " added to cart!");
+}
+
+updateCartCount();
+</script>
+
+</body>
+</html>
+

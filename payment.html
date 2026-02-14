@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment - MyShop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #eaeded;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #131921;
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #ff9900;
+            margin-right: 20px;
+        }
+
+        .nav-links {
+            margin-left: auto;
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-links a button {
+            padding: 14px 22px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            border: none;
+            background-color: #232f3e;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .nav-links a button:hover {
+            background-color: #ff9900;
+            color: black;
+        }
+
+        /* Payment Section */
+        .payment-container {
+            max-width: 700px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .payment-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #131921;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .form-group input, 
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus {
+            outline: none;
+            border-color: #ff9900;
+        }
+
+        .payment-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            background-color: #ff9900;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .payment-btn:hover {
+            background-color: #e68a00;
+        }
+
+        /* Order Summary */
+        .order-summary {
+            background: #f3f3f3;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .order-summary h3 {
+            margin-bottom: 15px;
+        }
+
+        .order-summary p {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .total {
+            font-weight: bold;
+            font-size: 18px;
+            color: #b12704;
+        }
+
+        footer {
+            background-color: #131921;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .payment-container {
+                margin: 20px 15px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    
+    </div>
+
+    <!-- Payment Section -->
+    <div class="payment-container">
+        <h2>Payment Details</h2>
+
+        <!-- Order Summary -->
+        <div class="order-summary">
+            <h3>Order Summary</h3>
+            <p>Subtotal <span>$1299</span></p>
+            <p>Shipping <span>$20</span></p>
+            <p class="total">Total <span>$1319</span></p>
+        </div>
+
+        <!-- Payment Form -->
+        <form id="payment-form">
+            <div class="form-group">
+                <label for="card-name">Name on Card</label>
+                <input type="text" id="card-name" placeholder="John Doe" required>
+            </div>
+
+            <div class="form-group">
+                <label for="card-number">Card Number</label>
+                <input type="text" id="card-number" placeholder="1234 5678 9012 3456" required maxlength="19">
+            </div>
+
+            <div class="form-group">
+                <label for="expiry">Expiry Date</label>
+                <input type="text" id="expiry" placeholder="MM/YY" required maxlength="5">
+            </div>
+
+            <div class="form-group">
+                <label for="cvv">CVV</label>
+                <input type="text" id="cvv" placeholder="123" required maxlength="3">
+            </div>
+
+            <button type="submit" class="payment-btn">Pay Now</button>
+        </form>
+    </div>
+
+    <footer>
+        &copy; 2026 MyShop. All rights reserved.
+    </footer>
+
+    <script>
+        const paymentForm = document.getElementById("payment-form");
+        paymentForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            alert("Payment Successful! Thank you for your purchase.");
+            // Optionally, clear the cart in localStorage
+            localStorage.removeItem("cart");
+            window.location.href = "web.html"; // redirect to homepage
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fashion Hub - Order Page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+header{
+    background:#000;
+    color:rgb(255, 0, 0);
+    padding:20px;
+    text-align:center;
+}
+
+nav{
+    background:#333;
+    padding:10px;
+    text-align:center;
+}
+
+nav a{
+    color:#fff;
+    text-decoration:none;
+    margin:15px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#ff9800;
+}
+
+.order-section{
+    padding:40px 20px;
+    display:flex;
+    justify-content:center;
+}
+
+.order-box{
+    background:white;
+    width:600px;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.order-box h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.cart-items{
+    margin-bottom:15px;
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    border-bottom:1px solid #ccc;
+    padding:8px 0;
+}
+
+.total{
+    text-align:right;
+    font-size:18px;
+    font-weight:bold;
+    margin:10px 0 20px 0;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+    width:100%;
+    padding:10px;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+.form-group textarea{
+    resize:none;
+    height:80px;
+}
+
+.btn{
+    display:block;
+    width:100%;
+    padding:12px;
+    background:#000;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.btn:hover{
+    background:#ff9800;
+}
+
+footer{
+    background:#000;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+
+@media(max-width:650px){
+    .order-box{
+        width:100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Fashion Hub</h1>
+    <p>Complete Your Order</p>
+</header>
+
+<nav>
+    <a href="webs.html">Home</a>
+</nav>
+
+<section class="order-section">
+<div class="order-box">
+
+<h2>Place Your Order</h2>
+
+<!-- CART DISPLAY -->
+<div class="cart-items" id="cart-items"></div>
+<div class="total">Total: $<span id="cart-total">0</span></div>
+
+<!-- SHIPPING FORM -->
+<div class="form-group">
+    <label>Full Name</label>
+    <input type="text" id="name" placeholder="Enter your name" required>
+</div>
+
+<div class="form-group">
+    <label>Email</label>
+    <input type="email" id="email" placeholder="Enter your email" required>
+</div>
+
+<div class="form-group">
+    <label>Phone Number</label>
+    <input type="tel" id="phone" placeholder="Enter your phone number" required>
+</div>
+
+<div class="form-group">
+    <label>Delivery Address</label>
+    <textarea id="address" placeholder="Enter your full address" required></textarea>
+</div>
+
+<div class="form-group">
+    <label>Payment Method</label>
+    <select id="payment" required>
+        <option value="">-- Select Payment --</option>
+        <option>Cash on Delivery</option>
+        <option>UPI</option>
+        <option>Debit Card</option>
+        <option>Credit Card</option>
+    </select>
+</div>
+
+<button class="btn" onclick="placeOrder()">Confirm Order</button>
+
+</div>
+</section>
+
+<footer>
+<p>Fashion Hub | © 2026</p>
+</footer>
+
+<script>
+// Load cart
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+const cartItemsDiv = document.getElementById("cart-items");
+const cartTotalSpan = document.getElementById("cart-total");
+
+// Display cart
+function displayCartItems() {
+    cartItemsDiv.innerHTML = "";
+
+    if(cart.length === 0){
+        cartItemsDiv.innerHTML = "<p>Your cart is empty.</p>";
+        cartTotalSpan.textContent = "0";
+        return;
+    }
+
+    cart.forEach(item => {
+        const div = document.createElement("div");
+        div.classList.add("cart-item");
+        div.innerHTML = `
+            <span>${item.name} x ${item.quantity}</span>
+            <span>$${(item.price * item.quantity).toFixed(2)}</span>
+        `;
+        cartItemsDiv.appendChild(div);
+    });
+
+    const total = cart.reduce((sum, i) => sum + i.price * i.quantity, 0);
+    cartTotalSpan.textContent = total.toFixed(2);
+}
+
+// Place Order
+function placeOrder() {
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const phone = document.getElementById("phone").value;
+    const address = document.getElementById("address").value;
+    const payment = document.getElementById("payment").value;
+
+    if(cart.length === 0){
+        alert("Your cart is empty!");
+        return;
+    }
+
+    if(!name || !email || !phone || !address || !payment){
+        alert("Please fill all details.");
+        return;
+    }
+
+    alert(`Order Successful!
+Thank you ${name}!
+Total: $${cartTotalSpan.textContent}
+Payment: ${payment}`);
+
+    // Clear cart
+    cart = [];
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    // Redirect to home
+    window.location.href = "payment.html";
+}
+
+displayCartItems();
+</script>
+
+</body>
+</html>

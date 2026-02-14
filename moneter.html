@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Laptops - MyShop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #eaeded;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #131921;
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #ff9900;
+    margin-right: 20px;
+}
+
+.search-bar {
+    flex: 1;
+    display: flex;
+    margin-right: 20px;
+}
+
+.search-bar input {
+    flex: 1;
+    padding: 16px 20px;
+    font-size: 18px;
+    border: none;
+    outline: none;
+    border-radius: 8px 0 0 8px;
+}
+
+.search-bar button {
+    padding: 16px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    background-color: #ff9900;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 0 8px 8px 0;
+}
+
+.nav-links {
+    display: flex;
+    gap: 15px;
+}
+
+.nav-links a button {
+    padding: 14px 22px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    border: none;
+    background-color: #232f3e;
+    color: white;
+    cursor: pointer;
+}
+
+.nav-links a button:hover {
+    background-color: #ff9900;
+    color: black;
+}
+
+/* Products Grid */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.product-card {
+    background: white;
+    padding: 15px;
+    border-radius: 5px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: scale(1.03);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+}
+
+.product-card h3 {
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+.price {
+    color: #b12704;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.product-card button {
+    background-color: #ffd814;
+    border: 1px solid #fcd200;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.product-card button:hover {
+    background-color: #f7ca00;
+}
+
+/* Footer */
+footer {
+    background-color: #131921;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div class="logo">MyShop</div>
+
+    <div class="search-bar">
+        <input type="text" placeholder="Search laptops...">
+        <button>Search</button>
+    </div>
+
+    <div class="nav-links">
+        <a href="sign in.html"><button>Sign In</button></a>
+        <a href="order.html"><button>Order Now</button></a>
+        <a href="add to cart.html">
+            <button>Cart (<span id="cart-count">0</span>)</button>
+        </a>
+    </div>
+</div>
+
+<!-- Page Title -->
+<h2 style="text-align:center; margin-top:20px; margin-bottom:10px; color:#131921;">All Shoes</h2>
+
+<div class="products">
+
+    <!-- Laptop 1 -->
+    <div class="product-card">
+        <a href="order.html" style="display: block;">
+            <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRzmbQZTdxcQcR12T1tfzkLaEKwISYDLMvbwiOo5TsMIyEQWGEW6uAP1NkEJlVBfUWj6L0Twg88wvixE-IE1ELNcyBYtKUQY1TzNWK7_FumOgI20D6uDLggRQ" alt="Laptop 1">
+        </a>
+        <h3>ZARA VOLUME SKATE SHOE</h3>
+        <div class="price">$899</div>
+        <button onclick="addToCart('Laptop Pro X',899)">Add to Cart</button>
+    </div>
+
+    <!-- Laptop 2 -->
+    <div class="product-card">
+        <a href="order.html" style="display: block;">
+            <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSEXPBQD1oyVsGV1nw_nW4LEu_7c4osGxhbghJmvR-s88Vh1erAD8CDVaGSDqxSa14gAsEsdS2tDmL_WXpw60xqrj0Jc1tGmYxQVAa-61ZfFZaCIKzu0vwyjw" alt="Laptop 2">
+        </a>
+        <h3>Air Jordan 1 Low SE</h3>
+        <div class="price">$1099</div>
+        <button onclick="addToCart('UltraBook Z',1099)">Add to Cart</button>
+    </div>
+
+    <!-- Laptop 3 -->
+    <div class="product-card">
+        <a href="order.html" style="display: block;">
+            <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcToCjgyDPxDC5E5Uzcvb1i7udrQ7knVd640ZJf8ZvimcOMAY5llI0HsO66sJbU_ofHPTarc-Tv-G5VoUvwcNzSTD82aEEXY5uR1X_b_DldzDDfnL0sgX88K" alt="Laptop 3">
+        </a>
+        <h3>adidas Men Trainers Grand Court 2.0 Shoes</h3>
+        <div class="price">$1299</div>
+        <button onclick="addToCart('Gaming Laptop G7',1299)">Add to Cart</button>
+    </div>
+
+    <!-- Laptop 4 -->
+    <div class="product-card">
+        <a href="order.html" style="display: block;">
+            <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSsIEiRJLm3dHqX1nVyaSvULS-cqctrrK1duKGCW-bvjczQrNmpwIx1vBkXYRNmKeIu5LhNuC08SwH6iAE4AzFZYDfV9pml4Tyvb4pGuw0MJ0kRaBrZk6hX" alt="Laptop 4">
+        </a>
+        <h3>Puma Men's Court Shatter Sneakers</h3>
+        <div class="price">$1499</div>
+        <button onclick="addToCart('Workstation Elite',1499)">Add to Cart</button>
+    </div>
+
+</div>
+
+<div class="products">
+
+    <!-- Laptop 1 -->
+    <div class="product-card">
+        <a href="order.html" style="display: block;">
+            <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRg6m91EcygP3otyTh1yxd0HZM2aUB56qKONXcM-lC6e0D5IH9k1fVOz9HrAz0DBltXJJV09dtB9B8jyQfgQuilCVxiI0HaDqFItiD5Oti0AAPqW4qplYGn" alt="Laptop 1">
+        </a>
+        <h3>Neemans Men's Jute Dress Oxfords</h3>
+        <div class="price">$899</div>
+        <button onclick="addToCart('Laptop Pro X',899)">Add to Cart</button>
+    </div>
+
+    <!-- Laptop 2 -->
+    <div class="product-card">
+        <a href="order.html" style="display: block;">
+            <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRbWPEhMkDuYH-DSgVZYUdN-xsyZ1l1egkn41PHIHqfKFhaJy1nc8pODP4-cpaO91GeFd1c6hYU3U_w41yaRAVzYATOIxwG-w3gjB9s8uDbCXvXEeD7o0oZPPI" alt="Laptop 2">
+        </a>
+        <h3>STANPHORD Men's Ascent Formal Slip-on Shoes</h3>
+        <div class="price">$1099</div>
+        <button onclick="addToCart('UltraBook Z',1099)">Add to Cart</button>
+    </div>
+
+    <!-- Laptop 3 -->
+    <div class="product-card">
+        <a href="order.html" style="display: block;">
+            <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcT50H-GEdiKiNRWzcodGjynGZ4V-avzx3nb-DJlcm1amoi_GNTO8R5iJaNv6CKX3ekMUbiQNRQBhPX51ltWk35RqlqTAlgwxyofhUWZ6TAECOnaWJmTxT69" alt="Laptop 3">
+        </a>
+        <h3>Harrykson London Men's Constructed Formal Boot</h3>
+        <div class="price">$1299</div>
+        <button onclick="addToCart('Gaming Laptop G7',1299)">Add to Cart</button>
+    </div>
+
+    <!-- Laptop 4 -->
+    <div class="product-card">
+        <a href="order.html" style="display: block;">
+            <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRuMSmpilj6WIxZwUT3m-Rbkc_1vohOMPstJhBMLWHq6iUwaH_TMiqSvUU49NFjLPrGBIHoGPA7WSLrpZSwp2maDbyJTpCeKg8t7_gdJO8hl2_kbVKf3HHlQQ" alt="Laptop 4">
+        </a>
+        <h3>Lushwalk Men's Premium Leather Double Monk Strap Slip-on</h3>
+        <div class="price">$1499</div>
+        <button onclick="addToCart('Workstation Elite',1499)">Add to Cart</button>
+    </div>
+
+</div>
+
+<div class="products">
+
+    <!-- Laptop 1 -->
+    <div class="product-card">
+        <a href="order.html" style="display: block;">
+            <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTHyAI5pWglv_eASmKR6Av7YEjD2B5cSyArV4gBtBixsOZHA2bvZ0T2RD-wtE2Ru2PsT71gi7TUVSDQ1rWeLDAZboOCSPu-oYqcTBBoYbXLPEI4PaZztCN4Ow" alt="Laptop 1">
+        </a>
+        <h3>Nike G.T. Future EP Basketball Shoes</h3>
+        <div class="price">$899</div>
+        <button onclick="addToCart('Laptop Pro X',899)">Add to Cart</button>
+    </div>
+
+    <!-- Laptop 2 -->
+    <div class="product-card">
+        <a href="order.html" style="display: block;">
+            <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSA5VpgwBKn4aDWFHrUWGexuN9WTKQ3of1rbBQ0NPDUAJ-stS7UN4y6bPv4txzqFERx28ko4w0DQNx5_MjN3-CstCkS0W49yCEAJ3pLRKxF4lqZB8JBwoY-Dw" alt="Laptop 2">
+        </a>
+        <h3>Men's PUMA Magnify NITRO 3 Road Running Shoes</h3>
+        <div class="price">$1099</div>
+        <button onclick="addToCart('UltraBook Z',1099)">Add to Cart</button>
+    </div>
+
+    <!-- Laptop 3 -->
+    <div class="product-card">
+        <a href="order.html" style="display: block;">
+            <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTP9ploN41tJwj8aJIMWvydVkoiBJ5NKhydn_xa1Yik-46WfY3Bf3GqBWJuTVhXt_oiAQ_GJ7ozngGnXCvsfQP0GURVBiwLIIsvhfx6CqtbVSnMEkyohAdB" alt="Laptop 3">
+        </a>
+        <h3>Adidas GALAXY 7 M Men Running Shoes White</h3>
+        <div class="price">$1299</div>
+        <button onclick="addToCart('Gaming Laptop G7',1299)">Add to Cart</button>
+    </div>
+
+    <!-- Laptop 4 -->
+    <div class="product-card">
+        <a href="order.html" style="display: block;">
+            <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSK1uAt40Y4dfbXxIZsWJGLrtW4VQpzMVC3k-OfS9qTFIrTdH2aD6dOrn1C23UdSZy7d4_bCvEOrFmFaz3wmHL2KXrEdpylAP4njqyxyAby3LQs4XOWReidXg" alt="Laptop 4">
+        </a>
+        <h3>Reebok Nano Court Men Training Shoes</h3>
+        <div class="price">$1499</div>
+        <button onclick="addToCart('Workstation Elite',1499)">Add to Cart</button>
+    </div>
+
+</div>
+
+
+
+
+
+<footer>© 2026 MyShop - All Rights Reserved</footer>
+
+<script>
+// Cart logic
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+const cartCountSpan = document.getElementById("cart-count");
+
+function updateCartCount() {
+    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+    cartCountSpan.textContent = count;
+}
+
+function addToCart(name, price) {
+    const existing = cart.find(item => item.name === name);
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({ id: Date.now(), name, price, quantity: 1 });
+    }
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+    alert(name + " added to cart!");
+}
+
+updateCartCount();
+</script>
+
+</body>
+</html>
+
